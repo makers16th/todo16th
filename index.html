@@ -18,8 +18,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 -->
-<meta name="app-version" content="ai-prompt-20261210">
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 -->
+<meta name="app-version" content="ai-prompt-nokey-20261210">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -936,11 +936,11 @@ button{cursor:pointer;border:none;background:none}
     </form>
     <div class="login-err" id="museErr" hidden></div>
     <div class="muse-new" id="museNew" hidden>
-      <div class="muse-warn">⚠ API 키는 지금 한 번만 보여요. 바로 복사해서 AI의 연결 설정에 넣어 주세요.</div>
+      <div class="muse-warn">⚠ API 키는 지금 한 번만 보여요. 바로 복사해서 AI의 연결 설정 칸에 넣어 주세요. 채팅창에는 붙여 넣지 마세요.</div>
       <div class="muse-field"><span>MCP 서버 주소</span><div class="muse-copy"><code id="museUrl"></code><button type="button" class="btn" data-action="muse-copy" data-src="museUrl">복사</button></div></div>
       <div class="muse-field"><span>API 키 (인증 방식: Bearer)</span><div class="muse-copy"><code id="museTok"></code><button type="button" class="btn" data-action="muse-copy" data-src="museTok">복사</button></div></div>
-      <div class="muse-field muse-prompt"><span>AI에게 이렇게 보내면 돼요 (주소·키가 채워져 있어요)</span><div class="muse-copy"><code id="musePrompt"></code><button type="button" class="btn primary" data-action="muse-copy" data-src="musePrompt">복사</button></div></div>
-      <div class="muse-field"><span>API 키를 넣을 칸이 없으면, 이 주소 하나만 넣어도 돼요</span><div class="muse-copy"><code id="museTokUrl"></code><button type="button" class="btn" data-action="muse-copy" data-src="museTokUrl">복사</button></div></div>
+      <div class="muse-field muse-prompt"><span>AI에게 이렇게 보내면 돼요 (API 키는 빠져 있어요 — 키는 채팅 말고 AI의 연결 설정 칸에 직접 넣어 주세요)</span><div class="muse-copy"><code id="musePrompt"></code><button type="button" class="btn primary" data-action="muse-copy" data-src="musePrompt">복사</button></div></div>
+      <div class="muse-field"><span>연결 설정에 API 키 칸이 없으면, 서버 주소 칸에 이 주소를 넣어도 돼요 (키가 들어 있으니 채팅에는 붙여 넣지 마세요)</span><div class="muse-copy"><code id="museTokUrl"></code><button type="button" class="btn" data-action="muse-copy" data-src="museTokUrl">복사</button></div></div>
     </div>
     <div class="set-label">내 API 키</div>
     <div class="muse-list" id="museList"><div class="muse-empty">불러오는 중…</div></div>
@@ -1663,14 +1663,14 @@ async function museLoad(){const box=$('museList');
   }catch(e){box.innerHTML='';const d=document.createElement('div');d.className='muse-empty';d.textContent=museMsg(e);box.appendChild(d);}}
 function museOpen(){museErr('');$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';$('musePrompt').textContent='';$('museName').value='';
   $('museUrl').textContent=MCP_URL;$('settingsScreen').hidden=true;$('museScreen').hidden=false;museLoad();}
-function musePromptText(tok){return 'MAKERS WORKS 할 일 보드를 MCP 커스텀 연결(커넥터)로 등록해줘.\n'
-  +'- MCP 서버 주소: '+MCP_URL+'\n- 방식: Streamable HTTP\n- 인증: API 키 — Authorization: Bearer '+tok+'\n'
-  +'API 키(헤더)를 넣을 칸이 없으면 이 주소 하나만 서버 주소로 쓰고 인증은 없음으로 해줘: '+MCP_URL+'/t/'+tok+'\n'
-  +'등록이 끝나면 whoami 도구로 내 이름이 나오는지 확인해줘.';}
+function musePromptText(){return 'MAKERS WORKS 할 일 보드를 MCP 커스텀 연결(커넥터)로 등록하고 싶어.\n'
+  +'- MCP 서버 주소: '+MCP_URL+'\n- 방식: Streamable HTTP\n- 인증: API 키 (Authorization: Bearer)\n'
+  +'API 키는 민감 정보라 채팅에는 붙여 넣지 않을게. 내가 키를 직접 넣을 수 있는 연결 설정 화면을 열어 주거나, 어디에 넣으면 되는지 알려줘.\n'
+  +'연결이 끝나면 whoami 도구로 내 이름이 나오는지 확인해줘.';}
 function museClose(){$('museScreen').hidden=true;$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';$('musePrompt').textContent='';}  // 원문은 닫으면 화면에서도 지움
 async function museIssue(){const btn=$('museIssueBtn');if(btn.disabled)return;museErr('');btn.disabled=true;
   try{const r=await Store.mcpTokens.issue($('museName').value.trim()||'AI 연결');if(!r||!r.token)throw new Error('발급 응답이 비었어요');
-    $('museTok').textContent=r.token;$('museTokUrl').textContent=MCP_URL+'/t/'+r.token;$('musePrompt').textContent=musePromptText(r.token);$('museNew').hidden=false;$('museName').value='';
+    $('museTok').textContent=r.token;$('museTokUrl').textContent=MCP_URL+'/t/'+r.token;$('musePrompt').textContent=musePromptText();$('museNew').hidden=false;$('museName').value='';
     museLoad();}
   catch(e){museErr(museMsg(e));}finally{btn.disabled=false;}}
 function askMuseRevoke(id,name){_confirmDelId=null;_confirmFn=async()=>{try{await Store.mcpTokens.revoke(id);toast('API 키를 폐기했어요');}catch(e){toast(museMsg(e));}museLoad();};
