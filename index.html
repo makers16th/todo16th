@@ -18,8 +18,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 -->
-<meta name="app-version" content="ai-connect-20261210">
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 -->
+<meta name="app-version" content="ai-prompt-20261210">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -130,6 +130,9 @@ button{cursor:pointer;border:none;background:none}
 .muse-copy{display:flex;gap:6px;align-items:stretch}
 .muse-copy code{flex:1;min-width:0;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .muse-copy .btn{padding:6px 10px;font-size:12px;flex:none}
+.muse-prompt .muse-copy{flex-direction:column}
+.muse-prompt .muse-copy .btn{padding:9px 10px;font-size:13px}
+.muse-prompt code{white-space:pre-wrap;font-family:inherit;font-size:12.5px;line-height:1.5}
 .muse-list{display:flex;flex-direction:column;gap:6px}
 .muse-row{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
 .muse-row .mr-main{flex:1;min-width:0}
@@ -936,6 +939,7 @@ button{cursor:pointer;border:none;background:none}
       <div class="muse-warn">⚠ API 키는 지금 한 번만 보여요. 바로 복사해서 AI의 연결 설정에 넣어 주세요.</div>
       <div class="muse-field"><span>MCP 서버 주소</span><div class="muse-copy"><code id="museUrl"></code><button type="button" class="btn" data-action="muse-copy" data-src="museUrl">복사</button></div></div>
       <div class="muse-field"><span>API 키 (인증 방식: Bearer)</span><div class="muse-copy"><code id="museTok"></code><button type="button" class="btn" data-action="muse-copy" data-src="museTok">복사</button></div></div>
+      <div class="muse-field muse-prompt"><span>AI에게 이렇게 보내면 돼요 (주소·키가 채워져 있어요)</span><div class="muse-copy"><code id="musePrompt"></code><button type="button" class="btn primary" data-action="muse-copy" data-src="musePrompt">복사</button></div></div>
       <div class="muse-field"><span>API 키를 넣을 칸이 없으면, 이 주소 하나만 넣어도 돼요</span><div class="muse-copy"><code id="museTokUrl"></code><button type="button" class="btn" data-action="muse-copy" data-src="museTokUrl">복사</button></div></div>
     </div>
     <div class="set-label">내 API 키</div>
@@ -1657,12 +1661,16 @@ async function museLoad(){const box=$('museList');
       if(!r.revoked_at){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='폐기';b.dataset.action='muse-revoke';b.dataset.id=r.id;b.dataset.name=r.name||'이름 없음';row.appendChild(b);}
       box.appendChild(row);});
   }catch(e){box.innerHTML='';const d=document.createElement('div');d.className='muse-empty';d.textContent=museMsg(e);box.appendChild(d);}}
-function museOpen(){museErr('');$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';$('museName').value='';
+function museOpen(){museErr('');$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';$('musePrompt').textContent='';$('museName').value='';
   $('museUrl').textContent=MCP_URL;$('settingsScreen').hidden=true;$('museScreen').hidden=false;museLoad();}
-function museClose(){$('museScreen').hidden=true;$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';}  // 원문은 닫으면 화면에서도 지움
+function musePromptText(tok){return 'MAKERS WORKS 할 일 보드를 MCP 커스텀 연결(커넥터)로 등록해줘.\n'
+  +'- MCP 서버 주소: '+MCP_URL+'\n- 방식: Streamable HTTP\n- 인증: API 키 — Authorization: Bearer '+tok+'\n'
+  +'API 키(헤더)를 넣을 칸이 없으면 이 주소 하나만 서버 주소로 쓰고 인증은 없음으로 해줘: '+MCP_URL+'/t/'+tok+'\n'
+  +'등록이 끝나면 whoami 도구로 내 이름이 나오는지 확인해줘.';}
+function museClose(){$('museScreen').hidden=true;$('museNew').hidden=true;$('museTok').textContent='';$('museTokUrl').textContent='';$('musePrompt').textContent='';}  // 원문은 닫으면 화면에서도 지움
 async function museIssue(){const btn=$('museIssueBtn');if(btn.disabled)return;museErr('');btn.disabled=true;
   try{const r=await Store.mcpTokens.issue($('museName').value.trim()||'AI 연결');if(!r||!r.token)throw new Error('발급 응답이 비었어요');
-    $('museTok').textContent=r.token;$('museTokUrl').textContent=MCP_URL+'/t/'+r.token;$('museNew').hidden=false;$('museName').value='';
+    $('museTok').textContent=r.token;$('museTokUrl').textContent=MCP_URL+'/t/'+r.token;$('musePrompt').textContent=musePromptText(r.token);$('museNew').hidden=false;$('museName').value='';
     museLoad();}
   catch(e){museErr(museMsg(e));}finally{btn.disabled=false;}}
 function askMuseRevoke(id,name){_confirmDelId=null;_confirmFn=async()=>{try{await Store.mcpTokens.revoke(id);toast('API 키를 폐기했어요');}catch(e){toast(museMsg(e));}museLoad();};
