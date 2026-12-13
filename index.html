@@ -18,8 +18,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 -->
-<meta name="app-version" content="ai-prompt-nokey-20261210">
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 -->
+<meta name="app-version" content="solid-mobilebar-20261210">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -368,10 +368,11 @@ button{cursor:pointer;border:none;background:none}
   .app{display:block;height:auto;min-height:100vh;overflow:visible}
   .main{display:block;min-height:100vh;overflow:visible;padding-top:calc(52px + env(safe-area-inset-top))}
 
-  /* 상단 앱바(고정) — 반투명 포레스트 + 블러(프로스티드). PWA 전체화면일 때 상태바(노치) 영역까지 채움 */
+  /* 상단 앱바(고정) — 불투명 포레스트. PWA 전체화면일 때 상태바(노치) 영역까지 채움.
+     반투명 배경·backdrop-filter 를 쓰면 iOS 26 Safari 가 이 바의 색을 상태바 틴트로 못 읽고
+     기본 흰색 반투명 그라데이션을 헤더 위에 깔아 버림 → 바깥 요소는 반드시 불투명·블러 없이 */
   .mobilebar{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;height:calc(52px + env(safe-area-inset-top));z-index:40;
-    background:color-mix(in srgb,var(--forest-800) 88%,transparent);color:var(--cream);padding:env(safe-area-inset-top) 8px 0 18px;
-    -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+    background:var(--forest-800);color:var(--cream);padding:env(safe-area-inset-top) 8px 0 18px;
     border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 1px 8px rgba(16,30,23,.12)}
   .mb-logo{width:15px;height:24px;flex:0 0 auto;color:#fff}
   .mb-btn{width:40px;height:40px;border-radius:10px;color:var(--cream);font-size:21px;line-height:1;
