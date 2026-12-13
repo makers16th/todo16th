@@ -18,8 +18,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 -->
-<meta name="app-version" content="solid-mobilebar-20261210">
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 / carry-today 2026-12-13 / no-leftbar 2026-12-13 -->
+<meta name="app-version" content="carry-today-20261213">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -264,6 +264,21 @@ button{cursor:pointer;border:none;background:none}
 .section-h .dot{width:10px;height:10px;border-radius:50%}
 .section-h .cnt{background:var(--paper-3);border-radius:999px;padding:1px 8px;font-size:11px}
 .section-h.backlog{color:var(--gold-ink)}
+/* 등록일 기록(이월된 할 일) — 카드가 아니라 흐린 한 줄 */
+.section-h.origin-h{font-size:12px;font-weight:700;opacity:.85}
+.origin{display:flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:5px;border-radius:9px;
+  border:1px dashed var(--line-strong);background:transparent;
+  color:var(--ink-soft);font-size:calc(12.5px * var(--task-fs,1));cursor:pointer;transition:.12s}
+.origin:hover{background:var(--paper-3)}
+.origin .o-ic{flex:0 0 auto;font-weight:800;color:var(--gold-ink)}
+.origin.done .o-ic{color:var(--pine)}
+.origin .o-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.origin .o-to{flex:0 0 auto;font-size:.88em;font-weight:700;color:var(--gold-ink)}
+.origin.done .o-to{color:var(--pine)}
+.wk-item.origin{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:.8}
+.wk-item.origin .wk-t{font-weight:500}
+.wk-item.origin .o-ic{flex:0 0 auto;color:var(--gold-ink);font-weight:800}
+.cal-chip.origin{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:.85}
 
 .task{display:flex;align-items:center;gap:11px;background:var(--paper-2);border:1px solid var(--line);
   border-radius:var(--radius);padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow);
@@ -698,10 +713,10 @@ button{cursor:pointer;border:none;background:none}
 .wk-col.today .wk-head .d,.wk-col.today .wk-head .wd{color:var(--gold-ink)}
 .wk-body{padding:6px;display:flex;flex-direction:column;gap:4px;flex:1}
 .wk-item{display:flex;align-items:center;gap:5px;font-size:calc(11.5px * var(--task-fs,1));line-height:1.3;
-  padding:4px 6px;border-radius:7px;border-left:3px solid var(--pc,var(--line-strong));
+  padding:4px 6px;border-radius:7px;
   background:var(--paper-3);cursor:pointer;transition:.1s}
 .wk-item:hover{filter:brightness(.97)}
-.wk-item.ev{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,white)}
+.wk-item.ev{background:color-mix(in srgb,var(--gold) 9%,white)}
 .wk-item.done{opacity:.65}
 .wk-item.done .wk-t{text-decoration:line-through;text-decoration-color:var(--line-strong)}
 .wk-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
@@ -737,9 +752,9 @@ button{cursor:pointer;border:none;background:none}
 .cal-daynum.sun{color:var(--red)}.cal-daynum.sat{color:#4a6d8c}
 .cal-cell.today .cal-daynum.sun,.cal-cell.today .cal-daynum.sat{color:var(--gold-ink)}
 .cal-chip{font-size:calc(10.5px * var(--task-fs,1));line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  padding:1px 5px;border-radius:5px;border-left:3px solid var(--pc,var(--line-strong));background:var(--paper-3);color:var(--ink)}
+  padding:1px 5px;border-radius:5px;background:var(--paper-3);color:var(--ink)}
 .cal-chip.done{opacity:.65;text-decoration:line-through}
-.cal-chip.ev{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 11%,white);font-weight:700}
+.cal-chip.ev{background:color-mix(in srgb,var(--gold) 11%,white);font-weight:700}
 .cal-more{font-size:10px;color:var(--ink-soft);font-weight:700;padding-left:2px}
 @media(max-width:760px){
   .cal{gap:3px}
@@ -994,8 +1009,13 @@ function effEnd(t){
   }
   return t.date;                                           // 단일/일정 → 시작일까지만
 }
-/* 작업이 날짜 sd에 표시되는가 (시작~실제종료 사이 모든 날) */
-function spansDate(t,sd){if(!t.date)return false;const end=effEnd(t);return t.date<=sd&&sd<=end;}
+/* 이월된 '할 일': 지정 기간 없이 등록일을 지나 다음 날들로 넘어간 할 일(미완료 → 오늘까지, 완료 → 완료한 날까지).
+   지나온 날마다 쌓이지 않고 '지금 날짜'(미완료=오늘, 완료=완료한 날) 하루에만 카드로 보인다. 등록일에는 기록 줄만 남는다. */
+function isMoved(t){return !!t.date&&t.type!=='event'&&!(t.endDate&&t.endDate>t.date)&&effEnd(t)>t.date;}
+/* 작업이 날짜 sd에 카드로 표시되는가: 이월된 할 일 → 지금 날짜 하루만 · 지정 기간 → 시작~종료 모든 날 · 그 외 → 자기 날짜 */
+function spansDate(t,sd){if(!t.date)return false;const end=effEnd(t);if(isMoved(t))return sd===end;return t.date<=sd&&sd<=end;}
+/* 등록일 기록: 이월된 할 일이 처음 등록된 날 */
+function originOn(t,sd){return isMoved(t)&&t.date===sd;}
 /* 카드 날짜 배지 정보. kind: none | single | range(지정기간·완료한 여러날 스팬) | carry(자동연장 미완료) */
 function dateMeta(t){
   if(!t.date)return{kind:'none'};
@@ -1004,8 +1024,8 @@ function dateMeta(t){
   if(end<=t.date)return{kind:'single'};
   const total=dateDiff(t.date,end)+1;
   let idx=dateDiff(t.date,state.ui.selectedDate)+1;if(idx<1)idx=1;if(idx>total)idx=total;
-  const carry=!explicit&&!t.done;
-  return{kind:carry?'carry':'range',total,idx,short:`${md(t.date)}~${md(end)}`,startKo:fmtShort(t.date),endKo:fmtShort(end)};
+  const kind=explicit?'range':(t.done?'carrydone':'carry');
+  return{kind,total,idx,short:`${md(t.date)}~${md(end)}`,startKo:fmtShort(t.date),endKo:fmtShort(end)};
 }
 
 /* ---------- 상태 ---------- */
@@ -1444,14 +1464,17 @@ function cardHTML(t,opts){
   const p=projectById(t.project);
   const dm=dateMeta(t);
   const rangePill=b=>`<span class="pill range" title="${dm.startKo} ~ ${dm.endKo} · 총 ${dm.total}일">📅 ${dm.short}${b?` <b>${dm.idx}/${dm.total}</b>`:''}</span>`;
-  const carryPill=b=>`<span class="pill carry" title="${dm.startKo}에 시작한 미완료 — 완료할 때까지 오늘로 자동 연장">⏳ ${md(t.date)}부터${b?` <b>${dm.total}일째</b>`:''}</span>`;
+  const carryPill=b=>`<span class="pill carry" title="${dm.startKo}에 등록한 미완료 — 완료할 때까지 오늘로 넘어옴(지난 날들엔 쌓이지 않고 등록일에 기록만 남음)">⏳ ${md(t.date)} 등록${b?` <b>${dm.total}일째</b>`:''}</span>`;
+  const carryDonePill=b=>`<span class="pill carry" title="${dm.startKo}에 등록 → ${dm.endKo}에 완료">✓ ${md(t.date)} 등록${b?` <b>${dm.total}일째 완료</b>`:''}</span>`;
   let dateTag='';
   if(mode==='day'){
     if(dm.kind==='range')dateTag=rangePill(true);
     else if(dm.kind==='carry')dateTag=carryPill(true);
+    else if(dm.kind==='carrydone')dateTag=carryDonePill(true);
   }else{
     if(dm.kind==='range')dateTag=rangePill(false);
     else if(dm.kind==='carry')dateTag=carryPill(false);
+    else if(dm.kind==='carrydone')dateTag=carryDonePill(false);
     else if(mode==='full'){
       if(dm.kind==='single')dateTag=`<span class="pill date">${fmtShort(t.date)}</span>`;
       else dateTag=`<span class="pill date none">날짜 미정</span>`;
@@ -1540,12 +1563,27 @@ function renderDay(visible){
   const day=visible.filter(t=>spansDate(t,sd)).sort(cmpItems);
   let html=progressHTML(day);
   html+=day.length?day.map(t=>cardOrEdit(t,'day')).join(''):emptyHTML('이 날에 항목이 없어요','아래에서 할 일이나 일정을 추가해 보세요');
+  const orig=visible.filter(t=>originOn(t,sd)).sort(cmpItems);
+  if(orig.length){
+    html+=`<div class="section-h origin-h">↪ 이 날 등록 · 다른 날로 넘어간 할 일 <span class="cnt">${orig.length}</span></div>`;
+    html+=orig.map(originRowHTML).join('');
+  }
   const backlog=visible.filter(t=>!t.date&&(isEvent(t)||!t.done)).sort(cmpItems);
   if(backlog.length){
     html+=`<div class="section-h backlog">📥 날짜 미정 <span class="cnt">${backlog.length}</span></div>`;
     html+=backlog.map(t=>cardOrEdit(t,'full')).join('');
   }
   return html;
+}
+/* 등록일 기록 줄: 누르면 지금 날짜(미완료=오늘, 완료=완료한 날)로 이동 */
+function movedLabel(t){const cur=effEnd(t);if(t.done)return `${md(cur)} 완료`;return cur===todayYmd()?'오늘로 넘어감':`${md(cur)}로 넘어감`;}
+function originRowHTML(t){
+  const p=projectById(t.project),cur=effEnd(t);
+  return `<div class="origin${t.done?' done':''}" style="--pc:${p.real?p.color:'var(--line-strong)'}" data-action="goto-day" data-date="${cur}" title="${fmtShort(t.date)} 등록 · ${esc(t.text)} — 누르면 ${fmtShort(cur)}로 이동">
+    <span class="o-ic">${t.done?'✓':'↪'}</span><span class="o-t">${esc(t.text)}</span><span class="o-to">${movedLabel(t)}</span></div>`;
+}
+function weekOriginHTML(t){
+  return `<div class="wk-item origin${t.done?' done':''}" data-action="goto-day" data-date="${effEnd(t)}" title="이 날 등록 · ${esc(t.text)} → ${movedLabel(t)}"><span class="o-ic">↪</span><span class="wk-t">${esc(t.text)}</span></div>`;
 }
 function weekItemHTML(t,ds){
   const p=projectById(t.project),ev=isEvent(t);
@@ -1563,8 +1601,9 @@ function renderWeek(visible){
   for(let i=0;i<7;i++){
     const d=new Date(start);d.setDate(start.getDate()+i);const ds=ymd(d),dow=d.getDay();
     const items=visible.filter(t=>spansDate(t,ds)).sort(cmpItems);
+    const orig=visible.filter(t=>originOn(t,ds)).sort(cmpItems);
     const isT=ds===today;
-    const body=items.length?items.map(t=>weekItemHTML(t,ds)).join(''):'<div class="wk-empty">—</div>';
+    const body=(items.length||orig.length)?items.map(t=>weekItemHTML(t,ds)).join('')+orig.map(weekOriginHTML).join(''):'<div class="wk-empty">—</div>';
     cols+=`<div class="wk-col${isT?' today':''}">
       <div class="wk-head" data-action="goto-day" data-date="${ds}" title="${ds} 상세 보기">
         <span class="d ${wdCls[dow]}">${d.getDate()}${isT?' · 오늘':''}</span>
@@ -1594,7 +1633,11 @@ function renderMonth(visible){
       const label=ev?`${t.time?esc(t.time)+' ':''}${esc(t.text)}`:esc(t.text);
       chips+=`<div class="${cls}" style="--pc:${pc}" title="${esc(t.text)}">${label}</div>`;
     });
-    if(items.length>MAX)chips+=`<div class="cal-more">+${items.length-MAX}</div>`;
+    const orig=visible.filter(t=>originOn(t,ds));
+    const room=Math.max(0,MAX-items.length);
+    orig.slice(0,room).forEach(t=>{chips+=`<div class="cal-chip origin" title="이 날 등록 · ${esc(t.text)} → ${movedLabel(t)}">↪ ${esc(t.text)}</div>`;});
+    const more=Math.max(0,items.length-MAX)+Math.max(0,orig.length-room);
+    if(more)chips+=`<div class="cal-more">+${more}</div>`;
     cells+=`<div class="cal-cell${ds===today?' today':''}" data-action="goto-day" data-date="${ds}">
       <div class="cal-daynum ${wdCls[dow]}">${dn}</div>${chips}</div>`;
   }
