@@ -18,7 +18,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 / carry-today 2026-12-13 -->
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 / carry-today 2026-12-13 / no-leftbar 2026-12-13 -->
 <meta name="app-version" content="carry-today-20261213">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
@@ -267,7 +267,7 @@ button{cursor:pointer;border:none;background:none}
 /* 등록일 기록(이월된 할 일) — 카드가 아니라 흐린 한 줄 */
 .section-h.origin-h{font-size:12px;font-weight:700;opacity:.85}
 .origin{display:flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:5px;border-radius:9px;
-  border:1px dashed var(--line-strong);border-left:3px solid var(--pc,var(--line-strong));background:transparent;
+  border:1px dashed var(--line-strong);background:transparent;
   color:var(--ink-soft);font-size:calc(12.5px * var(--task-fs,1));cursor:pointer;transition:.12s}
 .origin:hover{background:var(--paper-3)}
 .origin .o-ic{flex:0 0 auto;font-weight:800;color:var(--gold-ink)}
@@ -275,7 +275,7 @@ button{cursor:pointer;border:none;background:none}
 .origin .o-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .origin .o-to{flex:0 0 auto;font-size:.88em;font-weight:700;color:var(--gold-ink)}
 .origin.done .o-to{color:var(--pine)}
-.wk-item.origin{background:transparent;border:1px dashed var(--line-strong);border-left-width:1px;color:var(--ink-soft);opacity:.8}
+.wk-item.origin{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:.8}
 .wk-item.origin .wk-t{font-weight:500}
 .wk-item.origin .o-ic{flex:0 0 auto;color:var(--gold-ink);font-weight:800}
 .cal-chip.origin{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:.85}
@@ -713,10 +713,10 @@ button{cursor:pointer;border:none;background:none}
 .wk-col.today .wk-head .d,.wk-col.today .wk-head .wd{color:var(--gold-ink)}
 .wk-body{padding:6px;display:flex;flex-direction:column;gap:4px;flex:1}
 .wk-item{display:flex;align-items:center;gap:5px;font-size:calc(11.5px * var(--task-fs,1));line-height:1.3;
-  padding:4px 6px;border-radius:7px;border-left:3px solid var(--pc,var(--line-strong));
+  padding:4px 6px;border-radius:7px;
   background:var(--paper-3);cursor:pointer;transition:.1s}
 .wk-item:hover{filter:brightness(.97)}
-.wk-item.ev{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,white)}
+.wk-item.ev{background:color-mix(in srgb,var(--gold) 9%,white)}
 .wk-item.done{opacity:.65}
 .wk-item.done .wk-t{text-decoration:line-through;text-decoration-color:var(--line-strong)}
 .wk-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
@@ -752,9 +752,9 @@ button{cursor:pointer;border:none;background:none}
 .cal-daynum.sun{color:var(--red)}.cal-daynum.sat{color:#4a6d8c}
 .cal-cell.today .cal-daynum.sun,.cal-cell.today .cal-daynum.sat{color:var(--gold-ink)}
 .cal-chip{font-size:calc(10.5px * var(--task-fs,1));line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  padding:1px 5px;border-radius:5px;border-left:3px solid var(--pc,var(--line-strong));background:var(--paper-3);color:var(--ink)}
+  padding:1px 5px;border-radius:5px;background:var(--paper-3);color:var(--ink)}
 .cal-chip.done{opacity:.65;text-decoration:line-through}
-.cal-chip.ev{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 11%,white);font-weight:700}
+.cal-chip.ev{background:color-mix(in srgb,var(--gold) 11%,white);font-weight:700}
 .cal-more{font-size:10px;color:var(--ink-soft);font-weight:700;padding-left:2px}
 @media(max-width:760px){
   .cal{gap:3px}
