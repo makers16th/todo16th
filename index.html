@@ -18,8 +18,8 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#162e23">
 <title>MAKERS WORKS</title>
-<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 / carry-today 2026-12-13 / no-leftbar 2026-12-13 -->
-<meta name="app-version" content="carry-today-20261213">
+<!-- build: projfilter 2026-07-04 / redeploy 2026-07-05 / rename-r2 / doneat-endfix / rm-databtns-r2 / donedate-edit 2026-07-21 / pwa 2026-08-12 / resync 2026-08-12 / sw 2026-08-14 / enddate-autodone 2026-08-14 / brandmark 2026-08-17 / ownerfilter 2026-08-17 / fluidside 2026-08-17 / works-header 2026-10-25 / rm-allview 2026-10-25 / frosted-bar / drawer-right 2026-10-26 / no-dbltap-zoom 2026-10-27 / task-fontsize 2026-10-27 / confirm-delete 2026-10-27 / mono-icons 2026-10-27 / proj-pencil 2026-10-28 / proj-share-icon 2026-10-28 / pill-fontsize 2026-10-28 (Pages 재빌드 트리거용) / minipad 2026-10-27 / addmode 2026-10-28 / datepick-small 2026-10-28 / no-priority 2026-10-29 / muse-token 2026-12-10 / ai-connect 2026-12-10 / ai-prompt 2026-12-10 / ai-prompt-nokey 2026-12-10 / solid-mobilebar 2026-12-10 / carry-today 2026-12-13 / no-leftbar 2026-12-13 / day-projgroup 2026-12-14 -->
+<meta name="app-version" content="day-projgroup-20261214">
 
 <!-- PWA: 아이폰 '홈 화면에 추가' 시 앱처럼 전체화면 실행 -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -264,6 +264,9 @@ button{cursor:pointer;border:none;background:none}
 .section-h .dot{width:10px;height:10px;border-radius:50%}
 .section-h .cnt{background:var(--paper-3);border-radius:999px;padding:1px 8px;font-size:11px}
 .section-h.backlog{color:var(--gold-ink)}
+/* 일 보기 프로젝트 묶음 머리줄: 위쪽 여백으로 묶음 사이를 구분 (첫 묶음은 진행 막대 바로 아래라 여백 작게) */
+.section-h.proj-h{margin:30px 4px 10px;font-size:13.5px;color:var(--ink)}
+.prog+.section-h.proj-h{margin-top:4px}
 /* 등록일 기록(이월된 할 일) — 카드가 아니라 흐린 한 줄 */
 .section-h.origin-h{font-size:12px;font-weight:700;opacity:.85}
 .origin{display:flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:5px;border-radius:9px;
@@ -1562,7 +1565,7 @@ function renderDay(visible){
   const sd=state.ui.selectedDate;
   const day=visible.filter(t=>spansDate(t,sd)).sort(cmpItems);
   let html=progressHTML(day);
-  html+=day.length?day.map(t=>cardOrEdit(t,'day')).join(''):emptyHTML('이 날에 항목이 없어요','아래에서 할 일이나 일정을 추가해 보세요');
+  html+=day.length?dayGroupsHTML(day):emptyHTML('이 날에 항목이 없어요','아래에서 할 일이나 일정을 추가해 보세요');
   const orig=visible.filter(t=>originOn(t,sd)).sort(cmpItems);
   if(orig.length){
     html+=`<div class="section-h origin-h">↪ 이 날 등록 · 다른 날로 넘어간 할 일 <span class="cnt">${orig.length}</span></div>`;
@@ -1574,6 +1577,20 @@ function renderDay(visible){
     html+=backlog.map(t=>cardOrEdit(t,'full')).join('');
   }
   return html;
+}
+/* 일 보기: 프로젝트(사이드바 순서)별로 묶고 각 묶음 위에 프로젝트 이름 줄. 프로젝트 없는 항목은 '기타'로 맨 아래.
+   묶음 안 순서는 cmpItems 그대로(일정 위 → 할 일 → 완료는 아래, 같은 조건은 수동 드래그 순서) */
+function dayGroupsHTML(day){
+  const groups=new Map();
+  for(const t of day){const p=projectById(t.project),k=p.real?p.id:'none';if(!groups.has(k))groups.set(k,{p,list:[]});groups.get(k).list.push(t);}
+  const keys=[...groups.keys()].sort((a,b)=>(a==='none'?99999:projOrder(a))-(b==='none'?99999:projOrder(b)));
+  return keys.map(k=>{
+    const g=groups.get(k),tasks=g.list.filter(t=>!isEvent(t)),done=tasks.filter(t=>t.done).length;
+    const cnt=tasks.length?`${done}/${tasks.length}`:`${g.list.length}`;
+    const color=g.p.real?g.p.color:'#8b9a8f',name=g.p.real?esc(g.p.name):'기타';
+    return `<div class="section-h proj-h"><span class="dot" style="background:${color}"></span>${name} <span class="cnt" title="${tasks.length?'완료 / 할 일':'일정'}">${cnt}</span></div>`
+      +g.list.map(t=>cardOrEdit(t,'day')).join('');
+  }).join('');
 }
 /* 등록일 기록 줄: 누르면 지금 날짜(미완료=오늘, 완료=완료한 날)로 이동 */
 function movedLabel(t){const cur=effEnd(t);if(t.done)return `${md(cur)} 완료`;return cur===todayYmd()?'오늘로 넘어감':`${md(cur)}로 넘어감`;}
